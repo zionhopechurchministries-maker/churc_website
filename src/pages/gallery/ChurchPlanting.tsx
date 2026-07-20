@@ -1,9 +1,30 @@
 import { PageHero } from "../../app/components/PageHero";
+import { ChevronRight } from "lucide-react";
 
-export default function ChurchPlanting() {
+type Page =
+  | "home"
+  | "about"
+  | "ministries"
+  | "gallery"
+  | "christmas-event"
+  | "new-here"
+  | "giving"
+  | "contact";
+
+export default function ChurchPlanting({ navigate }: { navigate: (p: Page) => void }) {
   return (
     <>
       <PageHero title="Church Planting" subtitle="Ongoing" img="/images/gallery-3.jpg" />
+      <section className="max-w-7xl mx-auto px-6">
+        <button
+          type="button"
+          onClick={() => navigate("gallery")}
+          className="inline-flex items-center gap-2 text-sm text-accent hover:text-accent/80 mb-8"
+          style={{ fontFamily: "'Outfit', sans-serif" }}
+        >
+          <ChevronRight className="rotate-180" size={18} /> Back to gallery
+        </button>
+      </section>
       <section className="min-h-[60vh] flex items-center justify-center px-6 py-20">
         <div className="text-center rounded-xl border border-dashed border-border bg-card/80 px-8 py-16">
           <p className="text-5xl">📷</p>

@@ -94,14 +94,6 @@ function Header({ current, navigate }: { current: Page; navigate: (p: Page) => v
 
         <div className="hidden md:flex items-center gap-3">
           <button
-            onClick={() => navigate("gallery")}
-            className="px-3.5 py-1.5 text-sm rounded text-white/70 hover:text-white"
-            style={{ fontFamily: "'Outfit', sans-serif" }}
-          >
-            Gallery
-          </button>
-
-          <button
             onClick={() => navigate("new-here")}
             className="items-center gap-2 bg-accent text-white text-sm px-4 py-2 rounded transition-all hover:bg-accent/90 active:scale-95 flex"
             style={{ fontFamily: "'Outfit', sans-serif" }}
@@ -1001,12 +993,12 @@ export default function App() {
       case "about": return <AboutPage navigate={navigate} />;
       case "ministries": return <MinistriesPage navigate={navigate} />;
       case "gallery": return <GalleryOverview onOpenFolder={openGalleryFolder} />;
-      case "fasting-prayer": return <FastingPrayer />;
-      case "monthly-prayer": return <MonthlyPrayer />;
-      case "north-india-ministries": return <NorthIndiaMinistries />;
-      case "church-planting": return <ChurchPlanting />;
-      case "youth-ministry": return <YouthMinistry />;
-      case "sunday-service": return <SundayService />;
+      case "fasting-prayer": return <FastingPrayer navigate={navigate} />;
+      case "monthly-prayer": return <MonthlyPrayer navigate={navigate} />;
+      case "north-india-ministries": return <NorthIndiaMinistries navigate={navigate} />;
+      case "church-planting": return <ChurchPlanting navigate={navigate} />;
+      case "youth-ministry": return <YouthMinistry navigate={navigate} />;
+      case "sunday-service": return <SundayService navigate={navigate} />;
       case "christmas-event": return <ChristmasEvents navigate={navigate} />;
       case "new-here": return <NewHerePage navigate={navigate} />;
       case "giving": return <GivingPage />;
