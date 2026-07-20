@@ -6,6 +6,8 @@ import {
   Landmark, Smartphone, HandHeart, Baby, Shield, Music,
   ArrowRight, Cross
 } from "lucide-react";
+import { db } from "../firebase";
+import { collection, addDoc } from "firebase/firestore";
 import GalleryOverview from "../pages/gallery/GalleryOverview";
 import FastingPrayer from "../pages/gallery/FastingPrayer";
 import MonthlyPrayer from "../pages/gallery/MonthlyPrayer";
@@ -835,9 +837,20 @@ function ContactPage() {
   const [form, setForm] = useState({ name: "", email: "", request: "" });
   const [sent, setSent] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSent(true);
+    try {
+      await addDoc(collection(db, "prayerRequests"), {
+        name: form.name,
+        email: form.email,
+        request: form.request,
+        submittedAt: new Date(),
+      });
+      setSent(true);
+    } catch (error) {
+      console.error("Error submitting prayer request:", error);
+      alert("Something went wrong. Please try again.");
+    }
   };
 
   return (
